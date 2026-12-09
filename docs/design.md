@@ -12,13 +12,6 @@
 
 ## 2. Компоненты и границы
 
-```mermaid
-flowchart LR
-    buyer["Анна · покупатель"] -->|Открывает своё предложение| offers["EventFlow · предложения"]
-    support["Поддержка"] -->|Читает журнал| offers
-    offers -->|Проверяет удержание| inventory["Ticket Inventory · внешняя система"]
-    offers -->|Передаёт билет к оформлению| checkout["Checkout · внешняя система"]
-```
 
 ```mermaid
 flowchart TB
