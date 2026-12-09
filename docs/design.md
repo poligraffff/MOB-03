@@ -15,15 +15,15 @@
 
 ```mermaid
 flowchart TB
-    employee["Сотрудник"] --> ui["Веб-интерфейс сотрудника"]
+    employee["Сотрудник"] --> ui["Веб-интерфейс<br>сотрудника"]
 
-    subgraph prototype["Корпоративное приложение · прототип"]
-        ui --> api["Сервер приложения"]
-        api --> db[("Корпоративная БД · SQLite")]
+    subgraph prototype["Корпоративное приложение<br>· прототип"]
+        ui --> api["Сервер<br>приложения"]
+        api --> db[("Корпоративная БД<br>· SQLite")]
     end
 
-    api --> mock["Имитация платформы поездок"]
-    operator["Демонстратор / поддержка"] --> panel["Служебный экран"]
+    api --> mock["Имитация<br>платформы поездок"]
+    operator["Демонстратор /<br>поддержка"] --> panel["Служебный<br>экран"]
     panel --> api
 ```
 
@@ -102,18 +102,21 @@ sequenceDiagram
 
 ```mermaid
 stateDiagram-v2
-    state "Создаётся" as CREATING
-    state "Создание уточняется" as UNKNOWN
-    state "Поездка заказана" as CREATED
-    state "Поездка не создана" as REJECTED
+    direction TB
 
-    [*] --> CREATING: Проверки пройдены, резерв создан
-    CREATING --> CREATED: Платформа подтвердила создание
-    CREATING --> UNKNOWN: Нет ответа или приложение прервано
-    CREATING --> REJECTED: Окончательный отказ платформы
-    UNKNOWN --> UNKNOWN: Результат ещё неизвестен
+    state "Создаётся" as CREATING
+    state "Создание<br>уточняется" as UNKNOWN
+    state "Поездка<br>заказана" as CREATED
+    state "Поездка<br>не создана" as REJECTED
+
+    [*] --> CREATING: Проверки пройдены,<br>резерв создан
+    CREATING --> CREATED: Платформа<br>подтвердила создание
+    CREATING --> UNKNOWN: Нет ответа или<br>приложение прервано
+    CREATING --> REJECTED: Окончательный<br>отказ платформы
+    
+    UNKNOWN --> UNKNOWN: Результат ещё<br>неизвестен
     UNKNOWN --> CREATED: Поездка найдена
-    UNKNOWN --> REJECTED: Платформа окончательно отклонила создание
+    UNKNOWN --> REJECTED: Платформа окончательно<br>отклонила создание
 ```
 
 | Состояние заказа | Состояние резерва | Доступное действие |
